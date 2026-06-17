@@ -2,9 +2,11 @@ import { test, expect } from './test-setup';
 
 test.describe('Update Book Page', () => {
   test('should navigate to update page with pre-filled data', async ({ page }) => {
-    const base = process.env.PLAYWRIGHT_BASE_URL || `http://localhost:${process.env.PLAYWRIGHT_PORT || 5176}`;
+    const base = process.env.PLAYWRIGHT_BASE_URL || `http://localhost:${process.env.PLAYWRIGHT_PORT || 5173}`;
     // First go to books page
-    await page.goto(`${base}/`);
+    // await page.goto(`${base}/`);
+    await page.goto('/');
+    await page.goto('/update');
     await page.waitForTimeout(2000);
     
     // Check if books exist and click update on first one
@@ -44,7 +46,7 @@ test.describe('Update Book Page', () => {
   });
 
   test('should update book data successfully', async ({ page }) => {
-  const base = process.env.PLAYWRIGHT_BASE_URL || `http://localhost:${process.env.PLAYWRIGHT_PORT || 5176}`;
+  const base = process.env.PLAYWRIGHT_BASE_URL || `http://localhost:${process.env.PLAYWRIGHT_PORT || 5173}`;
   // Navigate via books list to ensure we have a book to update
   await page.goto(`${base}/`);
     await page.waitForTimeout(2000);
@@ -83,7 +85,7 @@ test.describe('Update Book Page', () => {
   });
 
   test('should display update form correctly', async ({ page }) => {
-  const base = process.env.PLAYWRIGHT_BASE_URL || `http://localhost:${process.env.PLAYWRIGHT_PORT || 5176}`;
+  const base = process.env.PLAYWRIGHT_BASE_URL || `http://localhost:${process.env.PLAYWRIGHT_PORT || 5173}`;
   // Try direct navigation (might not work without book data)
   await page.goto(`${base}/update`);
     
